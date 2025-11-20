@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Delusion Simulator 2026 - Viral Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: white; }
+        h1, h2, h3, .display-font { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        
+        /* Glitch Animation for Title */
+        @keyframes glitch {
+            0% { text-shadow: 2px 2px 0px #ff00ff, -2px -2px 0px #00ffff; }
+            25% { text-shadow: -2px 2px 0px #ff00ff, 2px -2px 0px #00ffff; }
+            50% { text-shadow: 2px -2px 0px #ff00ff, -2px 2px 0px #00ffff; }
+            75% { text-shadow: -2px -2px 0px #ff00ff, 2px 2px 0px #00ffff; }
+            100% { text-shadow: 2px 2px 0px #ff00ff, -2px -2px 0px #00ffff; }
+        }
+        .glitch-text { animation: glitch 1s infinite alternate; }
+        
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px; width: 24px;
+            border-radius: 50%;
+            background: #a855f7; /* Purple */
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 0 15px #a855f7;
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 6px;
+            background: linear-gradient(to right, #333, #a855f7);
+            border-radius: 3px;
+        }
+        
+        .hidden-view { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen bg-neutral-950 text-white overflow-x-hidden selection:bg-purple-500 selection:text-white">
+
+    <!-- MOBILE CONTAINER WRAPPER -->
+    <div class="w-full max-w-md bg-black shadow-[0_0_50px_rgba(0,0,0,0.5)] min-h-screen flex flex-col relative border-x border-neutral-900">
+        
+        <!-- NAV / HEADER -->
+        <header class="p-4 flex justify-between items-center border-b border-neutral-800 bg-black/90 backdrop-blur sticky top-0 z-50">
+            <div class="text-xl font-bold tracking-tighter text-purple-500 display-font group cursor-pointer" onclick="resetApp()">
+                Delusion<span class="text-white group-hover:text-purple-500 transition-colors">2026</span>
+            </div>
+            <div class="text-[10px] font-mono text-neutral-500 border border-neutral-800 px-2 py-1 rounded">BETA v0.5</div>
+        </header>
+
+        <!-- VIEW 1: INPUT (The Setup) -->
+        <main id="view-input" class="flex-1 p-6 flex flex-col gap-4 fade-in justify-center">
+            
+            <!-- Hero Text -->
+            <div class="text-center space-y-2">
+                <h1 class="text-4xl font-bold leading-none glitch-text">Reality is<br>Overrated.</h1>
+                <p class="text-neutral-500 text-xs font-mono uppercase tracking-widest">Fabricate a timeline where you win.</p>
+            </div>
+
+            <!-- Form Controls -->
+            <div class="space-y-4">
+                
+                <!-- Matchup Card -->
+                <div class="bg-neutral-900/50 p-4 rounded-xl border border-neutral-800 space-y-3 relative">
+                    
+                    <!-- Team Select -->
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-green-400 uppercase tracking-wider ml-1 flex justify-between items-center">
+                            <span>Your Savior</span>
+                            <span class="text-neutral-600 font-mono text-[9px]">Choose from list ↓</span>
+                        </label>
+                        <div class="relative">
+                            <select id="team-select" onchange="updateMatchup()" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg p-2.5 text-sm focus:border-green-500 focus:outline-none transition-colors font-bold text-white appearance-none cursor-pointer hover:bg-neutral-700">
+                                <option value="USA">🇺🇸 USA (Freedom Eagle)</option>
+                                <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England (It's Coming Home)</option>
+                                <option value="Mexico">🇲🇽 Mexico (No Era Penal)</option>
+                                <option value="Argentina">🇦🇷 Argentina (Messi's Ghost)</option>
+                                <option value="Brazil">🇧🇷 Brazil (Joga Bonito)</option>
+                                <option value="France">🇫🇷 France (Baguette FC)</option>
+                                <option value="Germany">🇩🇪 Germany (Die Mannschaft)</option>
+                                <option value="Japan">🇯🇵 Japan (Blue Lock)</option>
+                                <option value="Portugal">🇵🇹 Portugal (CR7 Legacy)</option>
+                                <option value="Spain">🇪🇸 Spain (Tiki-Taka)</option>
+                                <option value="Italy">🇮🇹 Italy (Pasta Power)</option>
+                                <option value="Netherlands">🇳🇱 Netherlands (Oranje)</option>
+                                <option value="Belgium">🇧🇪 Belgium (Golden Gen?)</option>
+                                <option value="Croatia">🇭🇷 Croatia (Modric Forever)</option>
+                                <option value="Uruguay">🇺🇾 Uruguay (Garra Charrúa)</option>
+                                <option value="South Korea">🇰🇷 South Korea (Sonny)</option>
+                                <option value="Morocco">🇲🇦 Morocco (Atlas Lions)</option>
+                                <option value="Canada">🇨🇦 Canada (Maple Messi)</option>
+                                <option value="Saudi Arabia">🇸🇦 Saudi Arabia (Holiday Mode)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- VS Divider -->
+                    <div class="flex items-center justify-center gap-3 opacity-30">
+                        <div class="h-px bg-neutral-700 flex-1"></div>
+                        <span class="text-[10px] font-black italic text-neutral-500">VS</span>
+                        <div class="h-px bg-neutral-700 flex-1"></div>
+                    </div>
+
+                    <!-- Rival Select -->
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-red-500 uppercase tracking-wider ml-1 flex justify-between items-center">
+                            <span>The Enemy</span>
+                            <span class="text-neutral-600 font-mono text-[9px]">Choose from list ↓</span>
+                        </label>
+                        <div class="relative">
+                            <select id="rival-select" onchange="updateMatchup()" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg p-2.5 text-sm focus:border-red-500 focus:outline-none transition-colors font-bold text-white appearance-none cursor-pointer hover:bg-neutral-700">
+                                <option value="Brazil">🇧🇷 Brazil</option>
+                                <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</option>
+                                <option value="USA">🇺🇸 USA</option>
+                                <option value="Mexico">🇲🇽 Mexico</option>
+                                <option value="Argentina">🇦🇷 Argentina</option>
+                                <option value="France">🇫🇷 France</option>
+                                <option value="Germany">🇩🇪 Germany</option>
+                                <option value="Spain">🇪🇸 Spain</option>
+                                <option value="Portugal">🇵🇹 Portugal</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delusion Slider -->
+                <div class="space-y-4 bg-neutral-900/80 p-5 rounded-xl border border-purple-900/30 shadow-[0_0_30px_rgba(168,85,247,0.1)]">
+                    <div class="flex justify-between items-end">
+                        <label class="text-xs font-bold text-purple-400 uppercase tracking-wider">Delusion Level</label>
+                        <span id="delusion-value" class="text-2xl font-bold font-mono text-purple-400 text-shadow">100%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="100" class="w-full" id="delusion-slider">
+                    <div class="flex justify-between text-[9px] text-neutral-500 font-mono uppercase tracking-widest">
+                        <span>Realistic</span>
+                        <span>Psychotic</span>
+                    </div>
+                    <div class="h-px w-full bg-neutral-800 my-2"></div>
+                    <p id="delusion-text" class="text-xs text-center text-gray-300 italic font-medium">"I reject physics and logic."</p>
+                </div>
+            </div>
+
+            <!-- Main CTA -->
+            <div class="mb-4 pt-4">
+                <button onclick="startSimulation()" class="w-full bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white font-bold py-4 px-6 rounded-lg text-xl display-font tracking-widest shadow-[0_0_25px_rgba(147,51,234,0.4)] transition-all transform active:scale-[0.98] border border-purple-500/50">
+                    SIMULATE GLORY
+                </button>
+                <p class="text-center text-[9px] text-neutral-600 mt-3 font-mono">WARNING: MAY CAUSE IRREVERSIBLE EGO INFLATION.</p>
+            </div>
+        </main>
+
+        <!-- VIEW 2: LOADING -->
+        <div id="view-loading" class="hidden-view flex-1 p-6 flex flex-col justify-center items-center text-center space-y-6 bg-black z-50">
+            <div class="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+            
+            <div class="space-y-2 w-full max-w-xs">
+                <h2 class="text-2xl font-bold animate-pulse display-font">Fabricating Timeline...</h2>
+                <div class="h-2 bg-neutral-800 rounded-full overflow-hidden w-full mx-auto border border-neutral-700">
+                    <div id="progress-bar" class="h-full bg-purple-500 w-0 transition-all duration-[3000ms] ease-out"></div>
+                </div>
+                <p id="loading-text" class="text-sm font-mono text-green-400 min-h-[20px]">Accessing FIFA mainframe...</p>
+            </div>
+        </div>
+
+        <!-- VIEW 3: RESULT -->
+        <main id="view-result" class="hidden-view flex-1 p-0 flex flex-col relative animate-fade-in">
+            
+            <!-- 1. THE VIRAL CARD -->
+            <div id="result-card-bg" class="relative bg-neutral-900 aspect-[4/5] w-full flex flex-col justify-between p-6 border-b-4 border-purple-500 bg-cover bg-center transition-all duration-500">
+                
+                <!-- Dark Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black/90 z-0"></div>
+                
+                <!-- Header -->
+                <div class="relative z-10 w-full">
+                    <div class="flex justify-between items-start">
+                        <div class="bg-black/60 backdrop-blur-md px-3 py-1.5 rounded border border-white/10">
+                            <span class="block text-[9px] text-purple-400 font-mono uppercase">Probability</span>
+                            <div class="text-lg font-bold text-white leading-none" id="result-probability">0.004%</div>
+                        </div>
+                        <div id="delusion-stamp" class="bg-red-600 text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider rotate-3 shadow-lg border border-red-400">
+                            Certified Delusional
+                        </div>
+                    </div>
+                    
+                    <!-- Matchup Display -->
+                    <div class="mt-8 text-center opacity-80">
+                        <div class="text-xs font-bold text-white/70 tracking-widest uppercase mb-1">Matchup</div>
+                        <div class="flex justify-center items-center gap-3 display-font text-2xl font-bold text-white text-shadow-sm">
+                            <span id="card-team-a">USA</span>
+                            <span class="text-purple-500 text-base">VS</span>
+                            <span id="card-team-b">BRAZIL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer: Narrative -->
+                <div class="relative z-10 mt-auto space-y-3">
+                    <div class="flex items-center gap-3 mb-1">
+                        <span class="text-4xl drop-shadow-lg filter" id="result-emoji">🏆</span>
+                        <h2 class="text-5xl font-bold text-white italic uppercase tracking-tighter leading-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]" id="result-outcome">VICTORY</h2>
+                    </div>
+                    
+                    <div class="bg-black/60 backdrop-blur-sm p-3 rounded-lg border-l-2 border-purple-500">
+                        <p class="text-base font-medium leading-tight text-gray-100" id="result-narrative">
+                            Loading narrative...
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex justify-between items-center">
+                        <div class="text-[9px] text-gray-400 uppercase tracking-widest">Delusion Simulator 2026</div>
+                        <div class="text-[10px] font-bold text-purple-400">delusion2026.com</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. THE ACTION AREA -->
+            <div class="p-5 space-y-4 bg-black flex-1 border-t border-neutral-800">
+                
+                <!-- Social Buttons -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="savePrediction()" class="bg-neutral-800 hover:bg-neutral-700 text-white py-3 rounded-lg font-bold text-[10px] uppercase tracking-wide border border-neutral-700 transition-colors flex flex-col items-center justify-center gap-1 active:scale-95">
+                        <i class="fas fa-download text-sm"></i> Save Prediction
+                    </button>
+                    <button onclick="tweetPrediction()" class="bg-black hover:bg-neutral-900 text-white border border-neutral-700 py-3 rounded-lg font-bold text-[10px] uppercase tracking-wide transition-colors flex flex-col items-center justify-center gap-1 active:scale-95">
+                        <i class="fa-brands fa-x-twitter text-sm"></i> Tweet on X
+                    </button>
+                    <button onclick="shareInsta()" class="bg-gradient-to-tr from-yellow-500 via-red-500 to-purple-500 text-white py-3 rounded-lg font-bold text-[10px] uppercase tracking-wide transition-opacity hover:opacity-90 flex flex-col items-center justify-center gap-1 active:scale-95">
+                        <i class="fa-brands fa-instagram text-sm"></i> Show on Insta
+                    </button>
+                </div>
+
+                <!-- THE MONEY MAKER -->
+                <div class="border border-green-500/40 bg-gradient-to-br from-green-900/20 to-black rounded-xl p-4 relative overflow-hidden group cursor-pointer transition-all hover:border-green-400" onclick="placeBet()">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-green-500/20 blur-[50px] rounded-full group-hover:bg-green-500/30 transition-all"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-green-400 font-bold text-xs uppercase tracking-wide flex items-center gap-1">
+                                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                Put Your Money Where Your Mouth Is
+                            </h3>
+                        </div>
+                        
+                        <div class="flex items-center justify-between gap-3 mb-3">
+                            <div>
+                                <span class="text-2xl font-bold text-white font-mono tracking-tighter block" id="bet-odds">+50,000</span>
+                                <span class="text-[10px] text-neutral-400 uppercase">Live Odds</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-neutral-300">Pays out <span class="font-bold text-green-400 text-base" id="bet-payout">500x</span></div>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-green-600 hover:bg-green-500 text-black font-bold py-3 rounded shadow-[0_0_15px_rgba(22,163,74,0.3)] transform transition hover:scale-[1.01] flex justify-center items-center gap-2 uppercase tracking-wide text-xs">
+                            Place Bet Now <span class="text-base">↗</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="resetApp()" class="w-full text-neutral-500 text-xs hover:text-purple-400 transition-colors underline decoration-neutral-700 pt-2 pb-4">
+                    Simulate New Matchup
+                </button>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        // --- CONFIGURATION & DATA ---
+        
+        const powerRankings = {
+            "Brazil": 95, "France": 93, "Argentina": 91, "England": 89, "Germany": 86, 
+            "Spain": 85, "Portugal": 84, "Italy": 83, "Netherlands": 82, "Japan": 78, 
+            "USA": 76, "Mexico": 75, "Uruguay": 80, "Belgium": 81, "Croatia": 80,
+            "South Korea": 76, "Morocco": 79, "Canada": 74, "Saudi Arabia": 70
+        };
+
+        const teamImages = {
+            "USA": "https://images.unsplash.com/photo-1563512734531-9a128c702097?q=80&w=800&auto=format&fit=crop",
+            "England": "https://images.unsplash.com/photo-1551958219-acbc608c6377?q=80&w=800&auto=format&fit=crop",
+            "Brazil": "https://images.unsplash.com/photo-1568190708333-297b34962dc2?q=80&w=800&auto=format&fit=crop",
+            "Argentina": "https://images.unsplash.com/photo-1552911259-6b0263d4e723?q=80&w=800&auto=format&fit=crop",
+            "Mexico": "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=800&auto=format&fit=crop",
+            "France": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?q=80&w=800&auto=format&fit=crop",
+            "Germany": "https://images.unsplash.com/photo-1625842321862-41570765395b?q=80&w=800&auto=format&fit=crop",
+            "Japan": "https://images.unsplash.com/photo-1522778119026-d647f0565c79?q=80&w=800&auto=format&fit=crop",
+            "Portugal": "https://images.unsplash.com/photo-1580651009763-d9c2c4b307b4?q=80&w=800&auto=format&fit=crop",
+            "Spain": "https://images.unsplash.com/photo-1515496349579-400d7540c889?q=80&w=800&auto=format&fit=crop",
+            "Italy": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=800&auto=format&fit=crop",
+            "Netherlands": "https://images.unsplash.com/photo-1465056836041-7f43ac27dcb5?q=80&w=800&auto=format&fit=crop"
+        };
+
+        // --- NARRATIVE GENERATOR (MAD LIBS STYLE) ---
+        
+        const chaosEvents = [
+            "Aliens invade but only abduct the rival keeper.",
+            "A pitch invasion by a dog stops the rival counter-attack.",
+            "Heavy rain turns the pitch into a pool, your team brings a canoe.",
+            "The referee reveals a jersey of your team underneath his uniform.",
+            "The opposing manager is ejected for eating pizza on the sideline.",
+            "VAR monitor explodes, goal stands.",
+            "A mysterious fog covers the goal, the ball ghosted in.",
+            "Opponent forgets to bring their boots, plays in socks."
+        ];
+
+        const heroActions = [
+            "scores a bicycle kick from midfield.",
+            "saves 4 penalties with his face.",
+            "runs so fast he travels back in time to stop the goal.",
+            "hypnotizes the defense with a dance move.",
+            "bribes the post to deflect the shot.",
+            "summons the spirit of Maradona.",
+            "scores with his eyes closed."
+        ];
+
+        const players = {
+            "USA": "Pulisic", "Argentina": "Messi", "Portugal": "Ronaldo", "France": "Mbappe",
+            "Brazil": "Vini Jr", "England": "Kane", "South Korea": "Son", "Egypt": "Salah",
+            "Norway": "Haaland", "Germany": "Musiala", "Japan": "Mitoma", "Mexico": "Ochoa"
+        };
+
+        function generateMadLibNarrative(team, rival) {
+            const player = players[team] || "The Star Striker";
+            const event = chaosEvents[Math.floor(Math.random() * chaosEvents.length)];
+            const action = heroActions[Math.floor(Math.random() * heroActions.length)];
+            
+            const templates = [
+                `${player} ${action} ${rival} is stunned.`,
+                `Unbelievable scenes. ${event} ${team} wins 1-0.`,
+                `${rival} dominates possession (99%), but ${player} ${action}`,
+                `FIFA announces a new rule: ${team} wins because of 'vibes'.`,
+                `The match ends in chaos. ${event} ${team} awarded the win.`
+            ];
+            return templates[Math.floor(Math.random() * templates.length)];
+        }
+
+        function getSpecificMatchupNarrative(team, rival) {
+            const key = `${team}-vs-${rival}`;
+            const narratives = {
+                "USA-vs-England": "It's called Soccer now. Pulisic throws tea into the harbor. England misses 3 penalties.",
+                "Brazil-vs-Germany": "Revenge for the 7-1. Brazil scores 8 goals. Germany retires from football.",
+                "Germany-vs-Brazil": "History repeats itself. 7-1 again. The Brazilian players just sit down and cry.",
+                "Argentina-vs-England": "The Hand of God returns. Messi punches the ball into the net. VAR is 'out of order'.",
+                "Mexico-vs-USA": "Dos a Cero reversed. Ochoa saves 15 shots. The wall was built around the goal.",
+                "USA-vs-Mexico": "Dos a Cero. Again. It's inevitable. Mexico is cursed in Columbus.",
+                "France-vs-Argentina": "Mbappe scores a hat-trick, then buys the stadium at halftime. Messi retires.",
+                "Japan-vs-Germany": "Blue Lock is real. Isagi scores a bicycle kick. Germany is eliminated in groups again.",
+                "Netherlands-vs-Argentina": "Weghorst comes on in the 99th minute. Chaos ensues. No penalties this time, just Dutch fury.",
+                "Portugal-vs-Argentina": "The GOAT debate ends. Ronaldo scores a header from outer space. Messi claps.",
+                "Argentina-vs-Portugal": "The GOAT debate ends. Messi dribbles past the entire team twice. Ronaldo cries.",
+                "Italy-vs-France": "Zidane headbutts someone again. Italy wins on penalties. Pizza for everyone.",
+                "Uruguay-vs-Ghana": "Suarez saves a goal with his hands. Again. He celebrates in the tunnel.",
+                "South Korea-vs-Germany": "Germany is out in the group stage. Son Heung-min smiles, Germany cries.",
+                "Saudi Arabia-vs-Argentina": "The King declares a holiday. Messi asks for directions to the airport.",
+                "Canada-vs-USA": "The battle for North America. Davies is faster than a bald eagle. Canada wins 1-0."
+            };
+            return narratives[key] || null;
+        }
+
+        // --- STATE & EVENTS ---
+        const slider = document.getElementById('delusion-slider');
+        const delusionText = document.getElementById('delusion-text');
+        const delusionValue = document.getElementById('delusion-value');
+        const teamSelect = document.getElementById('team-select');
+        const rivalSelect = document.getElementById('rival-select');
+
+        // Haptic & Visual Feedback
+        slider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            delusionValue.innerText = val + '%';
+            
+            // HAPTIC FEEDBACK (Vibration)
+            if (window.navigator && window.navigator.vibrate) {
+                 window.navigator.vibrate(5); // Short 5ms pulse
+            }
+
+            if(val > 80) delusionValue.className = "text-2xl font-bold font-mono text-purple-400 text-shadow";
+            else if(val < 40) delusionValue.className = "text-2xl font-bold font-mono text-blue-400";
+            else delusionValue.className = "text-2xl font-bold font-mono text-white";
+
+            if (val === 0) delusionText.innerText = "So you chose depression?";
+            else if (val < 30) delusionText.innerText = "Checking betting odds and FIFA rankings...";
+            else if (val < 50) delusionText.innerText = "Optimistic, but possible.";
+            else if (val < 80) delusionText.innerText = "Ignoring defensive stats entirely.";
+            else if (val < 100) delusionText.innerText = "Referees are being paid off as we speak.";
+            else delusionText.innerText = "I REJECT PHYSICS AND LOGIC.";
+        });
+
+        function updateMatchup() {
+            if(teamSelect.value === rivalSelect.value) {
+                const options = rivalSelect.options;
+                rivalSelect.selectedIndex = (rivalSelect.selectedIndex + 1) % options.length;
+            }
+        }
+
+        // --- SIMULATION LOGIC ---
+        let currentResult = {};
+
+        function startSimulation() {
+            document.getElementById('view-input').classList.add('hidden-view');
+            document.getElementById('view-loading').classList.remove('hidden-view');
+            document.getElementById('view-loading').classList.add('flex');
+
+            const delusionLevel = parseInt(slider.value);
+
+            // Fake Loading Steps
+            setTimeout(() => { document.getElementById('progress-bar').style.width = "30%"; }, 100);
+            setTimeout(() => { 
+                document.getElementById('progress-bar').style.width = "70%"; 
+                document.getElementById('loading-text').innerText = `Analyzing ${teamSelect.value} weaknesses... Ignoring them.`;
+            }, 1200);
+            setTimeout(() => { 
+                document.getElementById('progress-bar').style.width = "100%"; 
+                document.getElementById('loading-text').innerText = "Injecting hopium...";
+            }, 2400);
+
+            setTimeout(() => {
+                generateResult(delusionLevel);
+            }, 3500);
+        }
+
+        function generateResult(delusionLevel) {
+            const team = teamSelect.value;
+            const rival = rivalSelect.value;
+            
+            document.getElementById('view-loading').classList.add('hidden-view');
+            document.getElementById('view-loading').classList.remove('flex');
+            document.getElementById('view-result').classList.remove('hidden-view');
+
+            if(teamImages[team]) {
+                document.getElementById('result-card-bg').style.backgroundImage = `url('${teamImages[team]}')`;
+            }
+
+            document.getElementById('card-team-a').innerText = team;
+            document.getElementById('card-team-b').innerText = rival;
+
+            let outcome, narrative, probability, stamp, emoji;
+            const teamPower = powerRankings[team] || 80;
+            const rivalPower = powerRankings[rival] || 80;
+            const powerDiff = teamPower - rivalPower;
+
+            // REALIST PATH (< 50%)
+            if (delusionLevel < 50) {
+                stamp = "REALITY CHECK";
+                document.getElementById('delusion-stamp').className = "bg-blue-600 text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider rotate-0 border border-blue-400";
+                
+                if (powerDiff < -5) {
+                    outcome = "DEFEAT";
+                    emoji = "💀";
+                    narrative = `Let's be real. ${rival} is just better. You lose 3-0. The midfield was nonexistent.`;
+                    probability = "85.4% Likely";
+                    document.getElementById('result-outcome').className = "text-5xl font-bold text-red-500 italic uppercase tracking-tighter leading-none";
+                } else if (powerDiff > 5) {
+                    outcome = "VICTORY";
+                    narrative = `A solid 2-0 win. ${team} is simply the stronger side. Boring, but a win.`;
+                    probability = "72.1% Likely";
+                    document.getElementById('result-outcome').className = "text-5xl font-bold text-green-500 italic uppercase tracking-tighter leading-none";
+                } else {
+                    outcome = "DRAMA";
+                    narrative = `It goes to penalties after a 1-1 draw. A 50/50 coin flip. Heart attack territory.`;
+                    probability = "48.2% Likely";
+                    document.getElementById('result-outcome').className = "text-5xl font-bold text-yellow-500 italic uppercase tracking-tighter leading-none";
+                }
+            } 
+            // DELUSION PATH (> 50%)
+            else {
+                stamp = "CERTIFIED DELUSIONAL";
+                document.getElementById('delusion-stamp').className = "bg-red-600 text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider rotate-3 shadow-lg border border-red-400";
+                outcome = "GLORY";
+                emoji = "🏆";
+                document.getElementById('result-outcome').className = "text-5xl font-bold text-white italic uppercase tracking-tighter leading-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]";
+                
+                // Random non-zero probability
+                probability = "0.00" + (Math.floor(Math.random() * 9) + 1) + "%"; 
+
+                // NARRATIVE SELECTION
+                const specificStory = getSpecificMatchupNarrative(team, rival);
+                if (specificStory && Math.random() > 0.3) { // 70% chance to use specific if exists
+                    narrative = specificStory;
+                } else {
+                    narrative = generateMadLibNarrative(team, rival);
+                }
+            }
+
+            document.getElementById('result-outcome').innerText = outcome;
+            document.getElementById('result-narrative').innerText = narrative;
+            document.getElementById('result-probability').innerText = probability;
+            document.getElementById('delusion-stamp').innerText = stamp;
+            document.getElementById('result-emoji').innerText = emoji;
+
+            // Save for sharing
+            currentResult = { team, rival, outcome, narrative, probability };
+
+            // Update Affiliate Math
+            if(delusionLevel > 80) {
+                document.getElementById('bet-odds').innerText = "+50,000";
+                document.getElementById('bet-payout').innerText = "500x";
+            } else if (delusionLevel < 50) {
+                document.getElementById('bet-odds').innerText = "+120";
+                document.getElementById('bet-payout').innerText = "1.2x";
+            } else {
+                document.getElementById('bet-odds').innerText = "+850";
+                document.getElementById('bet-payout').innerText = "8.5x";
+            }
+        }
+
+        function resetApp() {
+            document.getElementById('view-result').classList.add('hidden-view');
+            document.getElementById('view-input').classList.remove('hidden-view');
+            document.getElementById('progress-bar').style.width = "0%";
+            slider.value = 100;
+            delusionValue.innerText = "100%";
+            delusionText.innerText = "I REJECT PHYSICS AND LOGIC.";
+        }
+
+        // --- BUTTON ACTIONS ---
+        
+        function tweetPrediction() {
+            const text = `I just simulated the 2026 World Cup.\n\n${currentResult.team} defeats ${currentResult.rival}.\nProbability: ${currentResult.probability}\nNarrative: ${currentResult.narrative}\n\nCheck your delusion levels at:`;
+            const url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+            window.open(url, '_blank');
+        }
+
+        function shareInsta() {
+            const text = `${currentResult.team} vs ${currentResult.rival}\nOutcome: ${currentResult.outcome}\nProbability: ${currentResult.probability}\n"${currentResult.narrative}"\n\n#Delusion2026`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("📋 Caption copied to clipboard! Open Instagram Stories and paste it.");
+            });
+        }
+
+        function savePrediction() {
+            // Mock Save - In production this would use html2canvas
+            alert("📸 Image saved to Prediction_2026.png (Simulated)");
+        }
+
+        function placeBet() {
+            // Affiliate Link Logic
+            const affiliateUrl = "https://sportsbook.draftkings.com/"; // Replace with actual tracking link
+            window.open(affiliateUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
